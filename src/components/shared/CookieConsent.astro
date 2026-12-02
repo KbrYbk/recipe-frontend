@@ -9,24 +9,24 @@ import Button from "../ui/Button.astro";
 
 <div
   id="cookie-banner"
-  class="glass-border-3d bg-card-bg/80 fixed bottom-6 left-6 z-50 hidden max-w-sm translate-y-10 rounded-3xl p-6 opacity-0 shadow-2xl shadow-black/20 backdrop-blur-md transition-all duration-500 md:bottom-8 md:left-8 print:hidden"
+  class="glass-border-3d bg-card-bg/80 fixed right-4 bottom-4 left-4 z-50 hidden translate-y-10 rounded-2xl p-4 opacity-0 shadow-2xl shadow-black/20 backdrop-blur-md transition-all duration-500 min-[1480px]:left-48 sm:right-auto sm:max-w-xs md:bottom-6 md:left-6 print:hidden"
   role="alert"
   aria-live="polite"
 >
-  <div class="flex items-start gap-4">
-    <div class="bg-brand/10 text-brand flex h-12 w-12 shrink-0 items-center justify-center rounded-full">
-      <Icon name="lucide:cookie" class="h-6 w-6" aria-hidden="true" />
+  <div class="flex items-start gap-3">
+    <div class="bg-brand/10 text-brand hidden h-10 w-10 shrink-0 items-center justify-center rounded-full sm:flex">
+      <Icon name="lucide:cookie" class="h-5 w-5" aria-hidden="true" />
     </div>
 
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-3">
       <div class="flex flex-col gap-1">
-        <h3 class="text-text-main text-lg font-bold">Рецепты и Cookie</h3>
-        <p class="text-text-muted text-sm leading-relaxed">
+        <h3 class="text-text-main text-base font-bold">Рецепты и Cookie</h3>
+        <p class="text-text-muted text-xs leading-relaxed">
           Мы используем cookie, чтобы сайт стал вкуснее. Оставаясь с нами, вы соглашаетесь с нашей <a href="/privacy" class="text-brand underline underline-offset-2">политикой</a>.
         </p>
       </div>
 
-      <Button data-consent-accept variant="primary" fullWidth class="px-5 py-3 text-sm">
+      <Button data-consent-accept variant="primary" fullWidth class="px-4 py-2 text-sm">
         <Icon name="lucide:check" slot="icon-left" class="h-4 w-4 shrink-0" />
         Принято!
       </Button>

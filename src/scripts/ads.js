@@ -136,22 +136,46 @@ window.initAdSlot = function (containerId, id, isFeed, refreshInterval) {
 
     var fsId = platform === "desktop" ? fullscreenDesktopId : fullscreenId;
     var flId = platform === "desktop" ? floorDesktopId : floorId;
+    // На широких экранах уже висят боковые баннеры - Floor Ad там не показываем, чтобы не наслаивался
+    try {
+      if (platform === "desktop" && window.matchMedia("(min-width: 1480px)").matches) flId = null;
+    } catch (e) {}
 
     if (fsId) {
       try {
         window.Ya.Context.AdvManager.render({ blockId: fsId, type: "fullscreen", platform: platform });
       } catch (e) {}
     }
-    if (flId) {
-      try {
-        window.Ya.Context.AdvManager.render({ blockId: flId, type: "floorAd", platform: platform });
-      } catch (e) {}
-    }
-    // Top Ad - только мобильная версия
-    if (topId && platform !== "desktop") {
-      try {
-        window.Ya.Context.AdvManager.render({ blockId: topId, type: "topAd" });
-      } catch (e) {}
+
+    // Прилипающие блоки (Floor Ad, Top Ad) ждут, пока закроется плашка про cookie, чтобы не лежать друг на друге
+    var renderSticky = function () {
+      if (flId) {
+        try {
+          window.Ya.Context.AdvManager.render({ blockId: flId, type: "floorAd", platform: platform });
+        } catch (e) {}
+      }
+      // Top Ad - только мобильная версия
+      if (topId && platform !== "desktop") {
+        try {
+          window.Ya.Context.AdvManager.render({ blockId: topId, type: "topAd" });
+        } catch (e) {}
+      }
+    };
+    var cookiePending = false;
+    try {
+      cookiePending = !!document.getElementById("cookie-banner") && localStorage.getItem("swageda:cookie-accepted") !== "true" && localStorage.getItem("swageda:cookie-consent") !== "accepted";
+    } catch (e) {}
+    if (!cookiePending) {
+      renderSticky();
+    } else {
+      var stickyDone = false;
+      var stickyOnce = function () {
+        if (stickyDone) return;
+        stickyDone = true;
+        renderSticky();
+      };
+      window.addEventListener("swageda:cookie-banner-closed", stickyOnce, { once: true });
+      window.setTimeout(stickyOnce, 25000);
     }
   });
 
@@ -191,7 +215,8 @@ window.initAdSlot = function (containerId, id, isFeed, refreshInterval) {
       }
     };
     var startInImage = function () {
-      renderInImage(inImageLimit, Array.prototype.slice.call(document.querySelectorAll("." + inImageClass)));
+      // Главное фото рецепта не занимаем - реклама только на фото шагов
+      renderInImage(inImageLimit, Array.prototype.slice.call(document.querySelectorAll("." + inImageClass + ":not([data-no-in-image])")));
     };
     if (document.readyState === "complete") startInImage();
     else window.addEventListener("load", startInImage, { once: true });
