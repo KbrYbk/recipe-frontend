@@ -119,16 +119,28 @@ window.initAdSlot = function (containerId, id, isFeed, refreshInterval) {
   var fullscreenId = configEl.dataset.fullscreen;
   var floorId = configEl.dataset.floor;
 
+  var fullscreenDesktopId = configEl.dataset.fullscreenDesktop;
+  var floorDesktopId = configEl.dataset.floorDesktop;
+
   window.yaContextCb = window.yaContextCb || [];
   window.yaContextCb.push(function () {
-    if (fullscreenId) {
+    // Платформу определяет сам Яндекс: у десктопа и мобильной версии отдельные блоки
+    var platform = "touch";
+    try {
+      if (window.Ya.Context.AdvManager.getPlatform() === "desktop") platform = "desktop";
+    } catch (e) {}
+
+    var fsId = platform === "desktop" ? fullscreenDesktopId : fullscreenId;
+    var flId = platform === "desktop" ? floorDesktopId : floorId;
+
+    if (fsId) {
       try {
-        window.Ya.Context.AdvManager.render({ blockId: fullscreenId, type: "fullscreen", platform: "touch" });
+        window.Ya.Context.AdvManager.render({ blockId: fsId, type: "fullscreen", platform: platform });
       } catch (e) {}
     }
-    if (floorId) {
+    if (flId) {
       try {
-        window.Ya.Context.AdvManager.render({ blockId: floorId, type: "floorAd", platform: "touch" });
+        window.Ya.Context.AdvManager.render({ blockId: flId, type: "floorAd", platform: platform });
       } catch (e) {}
     }
   });
