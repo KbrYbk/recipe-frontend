@@ -207,13 +207,13 @@ const jsonLdGraph = {
     </div>
     <PageProgress />
     <Header />
-    <!-- Баннер 15 — над контентом, виден на всех страницах -->
-    {adLayout === "default" && <AdSlot id="R-A-19056160-15" className="mt-4 mb-2 max-w-6xl" />}
+    <!-- Баннер 15 — над контентом, виден на всех страницах. На экранах от 1480px сужен, чтобы не уходить под боковые баннеры -->
+    {adLayout === "default" && <AdSlot id="R-A-19056160-15" className="mt-4 mb-2 max-w-6xl min-[1480px]:max-w-[calc(100%-24rem)]!" />}
     <main id="main-content" tabindex="-1" class="main-content-transition grow px-4 pt-4 pb-24 md:px-8 md:pt-8 md:pb-8 lg:px-12">
       <slot />
     </main>
     <!-- Баннер 16 — после контента, перед футером -->
-    <AdSlot id="R-A-19056160-16" className="mb-8 max-w-6xl" />
+    <AdSlot id="R-A-19056160-16" className="mb-8 max-w-6xl min-[1480px]:max-w-[calc(100%-24rem)]!" />
     <Footer />
     <BottomNav />
     <BackToTop />
