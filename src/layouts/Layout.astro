@@ -219,7 +219,23 @@ const jsonLdGraph = {
     <BackToTop />
     <CookieConsent />
     <!-- Скрытый контейнер для ID глобальной рекламы (Fullscreen и FloorAd) -->
-    {adLayout === "default" && <div id="ya-global-ads" data-fullscreen="R-A-19056160-20" data-floor="R-A-19056160-21" class="hidden" aria-hidden="true" />}
+    {
+      adLayout === "default" && (
+        <div
+          id="ya-global-ads"
+          data-fullscreen="R-A-19056160-20"
+          data-floor="R-A-19056160-21"
+          data-fullscreen-desktop="R-A-19056160-26"
+          data-floor-desktop="R-A-19056160-27"
+          data-top="R-A-19056160-29"
+          data-in-image="R-A-19056160-28"
+          data-in-image-class="image-zoom"
+          data-in-image-limit="2"
+          class="hidden"
+          aria-hidden="true"
+        />
+      )
+    }
     <script>
       import "../scripts/consent";
       import "../scripts/ads.js";

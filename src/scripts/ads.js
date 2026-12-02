@@ -119,17 +119,81 @@ window.initAdSlot = function (containerId, id, isFeed, refreshInterval) {
   var fullscreenId = configEl.dataset.fullscreen;
   var floorId = configEl.dataset.floor;
 
+  var fullscreenDesktopId = configEl.dataset.fullscreenDesktop;
+  var floorDesktopId = configEl.dataset.floorDesktop;
+  var topId = configEl.dataset.top;
+  var inImageId = configEl.dataset.inImage;
+  var inImageClass = configEl.dataset.inImageClass || "image-zoom";
+  var inImageLimit = parseInt(configEl.dataset.inImageLimit || "2", 10);
+
   window.yaContextCb = window.yaContextCb || [];
   window.yaContextCb.push(function () {
-    if (fullscreenId) {
+    // Платформу определяет сам Яндекс: у десктопа и мобильной версии отдельные блоки
+    var platform = "touch";
+    try {
+      if (window.Ya.Context.AdvManager.getPlatform() === "desktop") platform = "desktop";
+    } catch (e) {}
+
+    var fsId = platform === "desktop" ? fullscreenDesktopId : fullscreenId;
+    var flId = platform === "desktop" ? floorDesktopId : floorId;
+
+    if (fsId) {
       try {
-        window.Ya.Context.AdvManager.render({ blockId: fullscreenId, type: "fullscreen", platform: "touch" });
+        window.Ya.Context.AdvManager.render({ blockId: fsId, type: "fullscreen", platform: platform });
       } catch (e) {}
     }
-    if (floorId) {
+    if (flId) {
       try {
-        window.Ya.Context.AdvManager.render({ blockId: floorId, type: "floorAd", platform: "touch" });
+        window.Ya.Context.AdvManager.render({ blockId: flId, type: "floorAd", platform: platform });
+      } catch (e) {}
+    }
+    // Top Ad - только мобильная версия
+    if (topId && platform !== "desktop") {
+      try {
+        window.Ya.Context.AdvManager.render({ blockId: topId, type: "topAd" });
       } catch (e) {}
     }
   });
+
+  // In-Image: стандартный код Яндекса, реклама поверх фото рецепта (не больше inImageLimit на страницу)
+  if (inImageId) {
+    var renderInImageAd = function (imageId) {
+      return new Promise(function (resolve, reject) {
+        window.yaContextCb.push(function () {
+          window.Ya.Context.AdvManager.render({
+            renderTo: imageId,
+            blockId: inImageId,
+            type: "inImage",
+            onRender: resolve,
+            onError: reject,
+            altCallback: reject,
+          });
+        });
+      });
+    };
+    var renderInImage = function (counter, images) {
+      if (counter <= 0 || !images.length) return;
+      var image = images.shift();
+      if (!image.id) image.id = "yandex_rtb_" + inImageId + "-" + Math.random().toString(16).slice(2);
+      var go = function () {
+        renderInImageAd(image.id)
+          .then(function () {
+            renderInImage(counter - 1, images);
+          })
+          .catch(function () {
+            renderInImage(counter, images);
+          });
+      };
+      if (image.tagName === "IMG" && !image.complete) {
+        image.addEventListener("load", go, { once: true });
+      } else {
+        go();
+      }
+    };
+    var startInImage = function () {
+      renderInImage(inImageLimit, Array.prototype.slice.call(document.querySelectorAll("." + inImageClass)));
+    };
+    if (document.readyState === "complete") startInImage();
+    else window.addEventListener("load", startInImage, { once: true });
+  }
 })();
