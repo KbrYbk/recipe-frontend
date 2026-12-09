@@ -1,0 +1,37 @@
+---
+/** Новогодний колпак на значке логотипа (новогодний сезон, см. src/lib/festive.ts). */
+---
+
+<svg class="logo-hat" viewBox="0 0 30 24" aria-hidden="true" focusable="false">
+  <path class="logo-hat__cap" d="M4 17.5C4.8 9.5 10 3.6 16.8 3.1c4.2-.3 7.4 2.2 8.9 5.9l-3.6 1.5c-.8-1.7-2-2.5-3.4-2.2-3.2.8-4.8 5-5 9.2z"></path>
+  <rect class="logo-hat__fur" x="2" y="15.6" width="18" height="5" rx="2.5"></rect>
+  <circle class="logo-hat__fur" cx="25.4" cy="10" r="2.9"></circle>
+</svg>
+
+<style>
+  .logo-hat {
+    position: absolute;
+    top: -13px;
+    left: 1px;
+    width: 27px;
+    height: 22px;
+    transform: rotate(-8deg);
+    pointer-events: none;
+  }
+  .logo-hat__cap {
+    fill: var(--brand-primary);
+  }
+  .logo-hat__fur {
+    fill: #f5f4ee;
+    stroke: rgb(0 0 0 / 0.12);
+    stroke-width: 0.6;
+  }
+  @media (min-width: 1024px) {
+    .logo-hat {
+      top: -14px;
+      left: 1px;
+      width: 30px;
+      height: 24px;
+    }
+  }
+</style>

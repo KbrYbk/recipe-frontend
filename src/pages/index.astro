@@ -10,6 +10,12 @@ import { fetchCollection, fetchRecipeList, type CollectionType } from "../lib/ap
 import { DEFAULT_QUERY } from "../lib/catalog";
 import { homeSeo } from "../lib/seo";
 import { buildItemListJsonLd, serializeJsonLd } from "../lib/recipeSchema";
+import HeroSnow from "../components/festive/HeroSnow.astro";
+import NewYearLinks from "../components/festive/NewYearLinks.astro";
+import { festiveEnabled } from "../lib/festive";
+import { getFestiveOverride } from "../lib/server/env";
+
+const festive = festiveEnabled(getFestiveOverride());
 
 const COLLECTION_CONFIG: { id: CollectionType; title: string; icon: string }[] = [
   { id: "breakfast", title: "Завтраки", icon: "lucide:coffee" },
@@ -55,14 +61,17 @@ const itemLists = [
         ))}
       </Fragment>
       <div class="mx-auto max-w-6xl px-4">
-        <section class="py-12 text-center md:py-16">
-          <h1 class="text-text-main mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-            Рецепты с фото пошагово: что <span class="text-brand">приготовить</span> сегодня?
-          </h1>
-          <p class="text-text-muted mx-auto mb-10 max-w-3xl text-xl md:text-2xl">
-            Выбирай из наших лучших рецептов на SwagEda - пошаговые инструкции, которые помогут приготовить шедевр даже новичку.
-          </p>
-          <SearchBar />
+        <section class="relative py-12 text-center md:py-16">
+          {festive && <HeroSnow />}
+          <div class="relative">
+            <h1 class="text-text-main mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+              Рецепты с фото пошагово: что <span class="text-brand">приготовить</span> сегодня?
+            </h1>
+            <p class="text-text-muted mx-auto mb-10 max-w-3xl text-xl md:text-2xl">
+              Выбирай из наших лучших рецептов на SwagEda - пошаговые инструкции, которые помогут приготовить шедевр даже новичку.
+            </p>
+            <SearchBar />
+          </div>
         </section>
 
         <section aria-labelledby="categories-heading" class="mb-12">
@@ -78,6 +87,8 @@ const itemLists = [
 
         {/* Баннер 17 — после категорий, горячий трафик главной */}
         <AdSlot id="R-A-19056160-17" className="max-w-6xl min-[1480px]:max-w-[calc(100%-1rem)]!" />
+
+        {festive && <NewYearLinks />}
 
         <section aria-labelledby="recipes-heading" class="mb-16 md:mb-20">
           <div class="mb-8 flex items-end justify-between gap-4 md:mb-10">

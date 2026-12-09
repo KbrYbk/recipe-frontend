@@ -1,0 +1,96 @@
+---
+/**
+ * Снег в первом экране главной (новогодний сезон, см. src/lib/festive.ts).
+ * Только внутри своего блока, под текстом, клики не перехватывает.
+ * Двигаются только transform: каждая «колонка» высотой с блок едет сверху вниз, снежинка внутри покачивается.
+ * prefers-reduced-motion: снежинки стоят на месте.
+ */
+import { makeSnowflakes } from "../../lib/festive";
+
+const flakes = makeSnowflakes(36);
+---
+
+<div class="hero-snow" aria-hidden="true">
+  {
+    flakes.map((f) => (
+      <span class="hero-snow__col" style={`left:${f.left}%;--d:${f.duration}s;--delay:${f.delay}s;--rest:${f.rest}%`}>
+        <span class="hero-snow__flake" style={`width:${f.size}px;height:${f.size}px;opacity:${f.opacity};--sway:${f.sway}px;--sd:${(f.duration / 3).toFixed(1)}s`} />
+      </span>
+    ))
+  }
+</div>
+
+<style>
+  .hero-snow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    /* Мягкие края: снег не обрывается линией */
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 78%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 78%, transparent);
+    --flake: #a7b6c8;
+  }
+
+  :global(.dark) .hero-snow {
+    --flake: #ffffff;
+  }
+
+  .hero-snow__col {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 8px;
+    transform: translate3d(0, calc(var(--rest) - 100%), 0);
+  }
+
+  .hero-snow__flake {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-radius: 50%;
+    background: var(--flake);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-snow__col {
+      will-change: transform;
+      animation: hero-snow-fall var(--d) linear var(--delay) infinite;
+    }
+    .hero-snow__flake {
+      animation: hero-snow-sway var(--sd) ease-in-out var(--delay) infinite alternate;
+    }
+  }
+
+  @keyframes hero-snow-fall {
+    from {
+      transform: translate3d(0, -100%, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes hero-snow-sway {
+    from {
+      transform: translate3d(calc(var(--sway) * -1), 0, 0);
+    }
+    to {
+      transform: translate3d(var(--sway), 0, 0);
+    }
+  }
+
+  /* На узком экране снежинок вдвое меньше: текст занимает почти всю ширину */
+  @media (max-width: 767px) {
+    .hero-snow__col:nth-child(2n) {
+      display: none;
+    }
+  }
+
+  @media print {
+    .hero-snow {
+      display: none;
+    }
+  }
+</style>

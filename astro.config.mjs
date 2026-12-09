@@ -24,6 +24,8 @@ export default defineConfig({
       PROJECT_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       // Ключ IndexNow: фронт отдаёт /{ключ}.txt. Необязателен — без него файл отвечает 404.
       INDEXNOW_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      // Новогоднее оформление: on/off — вручную; пусто — по датам (src/lib/festive.ts).
+      FESTIVE: envField.string({ context: "server", access: "secret", optional: true }),
     },
     validateSecrets: false,
   },
