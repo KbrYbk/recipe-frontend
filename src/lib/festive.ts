@@ -1,14 +1,15 @@
 /**
  * Новогоднее оформление сайта: гирлянда в шапке, колпак на логотипе, снег на главной, блок «К Новому году».
- * Включается само с 10 декабря по 14 января включительно (по московскому времени), правки кода не нужны.
+ * Включается само с 10 декабря по 15 января включительно (по московскому времени), правки кода не нужны.
+ * Вне дат его можно посмотреть по параметру `?ny-yes` в адресе любой страницы (только эта страница, без cookie).
  */
 
 /** Москва: UTC+3 круглый год. */
 const MSK_OFFSET_MS = 3 * 60 * 60 * 1000;
 
-/** Сезон: с 10 декабря по 14 января включительно. */
+/** Сезон: с 10 декабря по 15 января включительно (решение владельца 2026-12-09). */
 const START = { month: 12, day: 10 };
-const END = { month: 1, day: 14 };
+const END = { month: 1, day: 15 };
 
 export function isFestiveSeason(now: Date = new Date()): boolean {
   const msk = new Date(now.getTime() + MSK_OFFSET_MS);
@@ -19,9 +20,15 @@ export function isFestiveSeason(now: Date = new Date()): boolean {
   return false;
 }
 
-/** Включено ли оформление: ручной переключатель FESTIVE (on/off) важнее дат. */
-export function festiveEnabled(override: "on" | "off" | null, now: Date = new Date()): boolean {
-  if (override) return override === "on";
+/** Параметр адреса для принудительного показа вне дат: `/?ny-yes`. */
+export const FESTIVE_FORCE_PARAM = "ny-yes";
+
+/**
+ * Включено ли оформление. Порядок: FESTIVE=off в .env (выключено всегда) → параметр `?ny-yes` или FESTIVE=on → даты.
+ */
+export function festiveEnabled(override: "on" | "off" | null, now: Date = new Date(), params?: URLSearchParams): boolean {
+  if (override === "off") return false;
+  if (override === "on" || params?.has(FESTIVE_FORCE_PARAM)) return true;
   return isFestiveSeason(now);
 }
 

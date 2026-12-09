@@ -15,7 +15,7 @@ import NewYearLinks from "../components/festive/NewYearLinks.astro";
 import { festiveEnabled } from "../lib/festive";
 import { getFestiveOverride } from "../lib/server/env";
 
-const festive = festiveEnabled(getFestiveOverride());
+const festive = festiveEnabled(getFestiveOverride(), new Date(), Astro.url.searchParams);
 
 const COLLECTION_CONFIG: { id: CollectionType; title: string; icon: string }[] = [
   { id: "breakfast", title: "Завтраки", icon: "lucide:coffee" },
