@@ -45,8 +45,8 @@ describe("лендинги: разбор", () => {
     expect(parseLandingResponse({ landing: { slug: "x" } }, 1)).toBeNull();
     expect(parseLandingResponse(null, 1)).toBeNull();
   });
-  it("путь API: страница и фильтры, без поиска; sort=popular по умолчанию", () => {
-    expect(landingPath("bliny-na-moloke", parseCatalogQuery(new URLSearchParams("page=2&q=x&difficulty=easy")))).toBe("/getLanding/bliny-na-moloke/2?sort=popular&difficulty=easy");
+  it("путь API: страница и фильтры, без поиска; sort=newest по умолчанию", () => {
+    expect(landingPath("bliny-na-moloke", parseCatalogQuery(new URLSearchParams("page=2&q=x&difficulty=easy")))).toBe("/getLanding/bliny-na-moloke/2?sort=newest&difficulty=easy");
   });
 });
 

@@ -7,7 +7,7 @@ import LogoHat from "../festive/LogoHat.astro";
 import { festiveEnabled } from "../../lib/festive";
 import { getFestiveOverride } from "../../lib/server/env";
 
-const festive = festiveEnabled(getFestiveOverride());
+const festive = festiveEnabled(getFestiveOverride(), new Date(), Astro.url.searchParams);
 
 const section = navSection(Astro.url.pathname, Astro.url.searchParams);
 const isHome = section === "home";

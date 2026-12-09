@@ -47,7 +47,7 @@ export function isCollectionType(v: unknown): v is CollectionType {
 }
 
 export async function fetchCollection(type: CollectionType, page = 1): Promise<LoadResult<RecipeList>> {
-  // Как и у категорий, по умолчанию — популярные (старый бэкенд параметр игнорирует).
+  // Как и у категорий, по умолчанию - новые сверху.
   const res = await apiGet(`/getRecipes/collection/${type}/${page}?sort=${DEFAULT_SORT}`);
   if (!res.ok) return { ok: false, status: res.status };
   return { ok: true, data: parseRecipeList(res.data, page) };
