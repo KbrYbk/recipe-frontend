@@ -1,0 +1,33 @@
+---
+/** Блок «К Новому году» на главной (новогодний сезон, см. src/lib/festive.ts). */
+import { Icon } from "astro-icon/components";
+import { FESTIVE_LINKS } from "../../lib/festive";
+---
+
+<section aria-labelledby="new-year-heading" class="mb-16 md:mb-20">
+  <div class="mb-8 md:mb-10">
+    <h2 id="new-year-heading" class="text-text-main text-3xl font-bold md:text-4xl">К Новому году</h2>
+    <div class="bg-brand mt-2 h-1.5 w-20 rounded-full"></div>
+  </div>
+  <ul class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+    {
+      FESTIVE_LINKS.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            class="group glass-border-3d bg-card-bg/60 hover:bg-card-bg/80 flex h-full items-center gap-4 rounded-3xl p-5 shadow-md shadow-black/15 backdrop-blur-md transition-[background-color,box-shadow] hover:shadow-lg hover:shadow-black/20 md:p-6"
+          >
+            <span class="bg-accent-soft text-brand group-hover:bg-brand flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl transition-colors group-hover:text-white">
+              <Icon name={l.icon} class="h-7 w-7" aria-hidden="true" />
+            </span>
+            <span class="min-w-0 grow">
+              <span class="text-text-main group-hover:text-brand block text-lg font-bold transition-colors">{l.title}</span>
+              <span class="text-text-muted mt-0.5 block text-sm">{l.note}</span>
+            </span>
+            <Icon name="lucide:chevron-right" class="text-text-muted group-hover:text-brand h-5 w-5 shrink-0 transition-colors" aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

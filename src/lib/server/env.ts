@@ -51,3 +51,11 @@ export function getProjectKey(): string {
 export function getIndexNowKey(): string {
   return String(getSecret("INDEXNOW_KEY") ?? "").trim();
 }
+
+/** Новогоднее оформление вручную: "on" | "off"; иначе (пусто) — по датам. */
+export function getFestiveOverride(): "on" | "off" | null {
+  const v = String(getSecret("FESTIVE") ?? "")
+    .trim()
+    .toLowerCase();
+  return v === "on" || v === "off" ? v : null;
+}
