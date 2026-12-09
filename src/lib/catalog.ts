@@ -7,18 +7,18 @@ export const SORT_VALUES = ["popular", "newest", "name", "rating", "rating_asc",
 export type SortValue = (typeof SORT_VALUES)[number];
 
 /**
- * Сортировка по умолчанию (без `sort` в URL): популярные (`likes_count desc, average_rating desc, id desc` на бэкенде).
- * Старый бэкенд не знает `popular` и молча сортирует по новизне (RecipeFilters: неизвестное значение → default).
+ * Сортировка по умолчанию (без `sort` в URL): новые сверху (решение владельца 2026-12-09).
+ * В поиске по запросу сортировка по умолчанию не передаётся: там своя релевантность на бэкенде.
  */
-export const DEFAULT_SORT: SortValue = "popular";
+export const DEFAULT_SORT: SortValue = "newest";
 
 export const DIFFICULTY_VALUES = ["easy", "medium", "hard"] as const;
 export type DifficultyValue = (typeof DIFFICULTY_VALUES)[number];
 
 /** Варианты сортировки, показываемые в UI. */
 export const SORT_OPTIONS: ReadonlyArray<{ label: string; value: SortValue }> = [
-  { label: "Популярные", value: "popular" },
   { label: "Новые", value: "newest" },
+  { label: "Популярные", value: "popular" },
   { label: "По названию", value: "name" },
   { label: "По рейтингу", value: "rating" },
   { label: "Быстрые", value: "time_asc" },

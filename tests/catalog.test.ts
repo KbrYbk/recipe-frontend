@@ -16,8 +16,8 @@ describe("parseCatalogQuery / toApiSearchParams", () => {
   });
   it("значения по умолчанию не отправляются, мусор игнорируется", () => {
     const query = q("sort=drop&difficulty=x&maxTime=-1&minRating=9&page=abc");
-    expect(query).toMatchObject({ page: 1, sort: "popular", difficulty: "", maxTime: null, minRating: null });
-    expect(toApiSearchParams(query).toString()).toBe("sort=popular");
+    expect(query).toMatchObject({ page: 1, sort: "newest", difficulty: "", maxTime: null, minRating: null });
+    expect(toApiSearchParams(query).toString()).toBe("sort=newest");
   });
   it("«больше часа» = 9999", () => {
     expect(toApiSearchParams(q("maxTime=9999")).get("maxTime")).toBe("9999");
@@ -34,9 +34,9 @@ describe("buildCatalogHref", () => {
     expect(buildCatalogHref("/supy", cur, { page: 1 })).toBe("/supy?sort=name&difficulty=hard");
   });
   it("сброс значений", () => {
-    expect(buildCatalogHref("/recipes", cur, { sort: "popular", difficulty: null })).toBe("/recipes");
+    expect(buildCatalogHref("/recipes", cur, { sort: "newest", difficulty: null })).toBe("/recipes");
     expect(buildCatalogHref("/recipes", cur, { sort: null, difficulty: null })).toBe("/recipes");
-    expect(buildCatalogHref("/recipes", cur, { sort: "newest", difficulty: null })).toBe("/recipes?sort=newest");
+    expect(buildCatalogHref("/recipes", cur, { sort: "popular", difficulty: null })).toBe("/recipes?sort=popular");
   });
   it("canonical — только страница", () => {
     expect(catalogCanonical("/supy", 1)).toBe("/supy");
@@ -79,16 +79,16 @@ describe("категории", () => {
   });
 });
 
-describe("сортировка popular по умолчанию", () => {
-  it("без sort в URL API получает popular", () => {
-    expect(toApiSearchParams(q("")).toString()).toBe("sort=popular");
-    expect(recipeListPath(q(""), 5)).toBe("/getRecipes/category/5/1?sort=popular");
-    expect(recipeListPath(q("page=3"))).toBe("/getRecipes/page/3?sort=popular");
+describe("сортировка newest (новые) по умолчанию", () => {
+  it("без sort в URL API получает newest", () => {
+    expect(toApiSearchParams(q("")).toString()).toBe("sort=newest");
+    expect(recipeListPath(q(""), 5)).toBe("/getRecipes/category/5/1?sort=newest");
+    expect(recipeListPath(q("page=3"))).toBe("/getRecipes/page/3?sort=newest");
   });
-  it("явная сортировка сохраняется, newest пишется в URL", () => {
-    expect(toApiSearchParams(q("sort=newest")).get("sort")).toBe("newest");
-    expect(buildCatalogHref("/supy", q(""), { sort: "newest" })).toBe("/supy?sort=newest");
-    expect(buildCatalogHref("/supy", q("sort=newest"), { sort: "popular" })).toBe("/supy");
+  it("явная сортировка сохраняется, popular пишется в URL", () => {
+    expect(toApiSearchParams(q("sort=popular")).get("sort")).toBe("popular");
+    expect(buildCatalogHref("/supy", q(""), { sort: "popular" })).toBe("/supy?sort=popular");
+    expect(buildCatalogHref("/supy", q("sort=popular"), { sort: "newest" })).toBe("/supy");
   });
   it("в поиске без явной сортировки sort не отправляется (релевантность)", () => {
     expect(toApiSearchParams(q("q=борщ")).has("sort")).toBe(false);
@@ -101,6 +101,6 @@ describe("сортировка popular по умолчанию", () => {
   it("чистая первая страница — без поиска, фильтров, другой сортировки и пагинации", () => {
     expect(isPristineFirstPage(q(""))).toBe(true);
     expect(isPristineFirstPage(q("utm_source=x"))).toBe(true);
-    for (const s of ["page=2", "q=борщ", "sort=newest", "difficulty=easy", "maxTime=30"]) expect(isPristineFirstPage(q(s))).toBe(false);
+    for (const s of ["page=2", "q=борщ", "sort=popular", "difficulty=easy", "maxTime=30"]) expect(isPristineFirstPage(q(s))).toBe(false);
   });
 });

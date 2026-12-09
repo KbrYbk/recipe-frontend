@@ -4,8 +4,8 @@
  * Три слоя лампочек через mask-image: без картинок и без десятков элементов в HTML.
  * Только внутри шапки, к рекламе не прикасается. Светлая тема: матовые лампочки. Тёмная: светятся и медленно мерцают.
  */
-const wire = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="20"><path d="M0 3Q32 13 64 3" fill="none" stroke="black" stroke-width="1"/></svg>`;
-const bulb = `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="20"><rect x="30.2" y="7" width="3.6" height="3" rx=".7"/><ellipse cx="32" cy="14" rx="3.3" ry="4.6"/></svg>`;
+const wire = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="28"><path d="M0 3Q32 13 64 3" fill="none" stroke="black" stroke-width="1"/></svg>`;
+const bulb = `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="28"><rect x="30.2" y="7" width="3.6" height="3" rx=".7"/><ellipse cx="32" cy="14" rx="3.3" ry="4.6"/></svg>`;
 const url = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 ---
 
@@ -23,27 +23,45 @@ const url = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}
   .garland {
     position: absolute;
     inset: 0 0 auto;
-    height: 20px;
+    height: 28px;
     overflow: hidden;
     pointer-events: none;
-    /* Первая лампочка не у самого края */
-    --garland-x: 12px;
+    /* Рисунок привязан к левому краю контейнера шапки (max-w-7xl + px-4/6/8), а не к краю экрана:
+       над колпаком логотипа всегда промежуток между лампочками (ближайшие на -8 и +56 px от логотипа). */
+    --garland-x: 24px;
+    --header-pad: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .garland {
+      --header-pad: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .garland {
+      --header-pad: 32px;
+    }
   }
 
   .garland > div {
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    /* Сдвиг на кратное шагу рисунка (64 px) влево: слева от контейнера гирлянда тоже есть */
+    left: calc(max(0px, (100% - 80rem) / 2) + var(--header-pad) - 640px);
   }
 
   .garland__wire {
     background-color: rgb(100 116 139 / 0.45);
-    mask: var(--garland-wire) var(--garland-x) 0 / 64px 20px repeat-x;
-    -webkit-mask: var(--garland-wire) var(--garland-x) 0 / 64px 20px repeat-x;
+    mask: var(--garland-wire) var(--garland-x) 0 / 64px 28px repeat-x;
+    -webkit-mask: var(--garland-wire) var(--garland-x) 0 / 64px 28px repeat-x;
   }
 
   .garland__bulbs {
-    mask: var(--garland-bulb) var(--bulb-x) 0 / 192px 20px repeat-x;
-    -webkit-mask: var(--garland-bulb) var(--bulb-x) 0 / 192px 20px repeat-x;
+    mask: var(--garland-bulb) var(--bulb-x) 0 / 192px 28px repeat-x;
+    -webkit-mask: var(--garland-bulb) var(--bulb-x) 0 / 192px 28px repeat-x;
   }
 
   /* Лампочки чередуются: фирменный оранжевый и его тёмный/светлый тон из палитры темы */
@@ -63,7 +81,7 @@ const url = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}
   /* Свечение есть только в тёмной теме */
   .garland__glow {
     display: none;
-    background: radial-gradient(circle at 32px 14px, rgb(255 140 40 / 0.55), rgb(255 140 40 / 0) 11px) var(--bulb-x) 0 / 192px 20px repeat-x;
+    background: radial-gradient(circle at 32px 14px, rgb(255 140 40 / 0.55), rgb(255 140 40 / 0) 11px) var(--bulb-x) 0 / 192px 28px repeat-x;
   }
   .garland__glow--a {
     --bulb-x: var(--garland-x);
