@@ -50,6 +50,16 @@ describe("parseRecipeParam", () => {
     expect(parseRecipeParam("40723")).toEqual({ id: 40723, slug: null });
     expect(parseRecipeParam("local-999001")).toEqual({ id: 999001, slug: null });
   });
+  it("самые старые адреса авторских рецептов: local-1..3 → 999001..999003", () => {
+    expect(parseRecipeParam("local-1")).toEqual({ id: 999001, slug: null });
+    expect(parseRecipeParam("local-2")).toEqual({ id: 999002, slug: null });
+    expect(parseRecipeParam("local-3")).toEqual({ id: 999003, slug: null });
+    // только префикс local-: числовой и db- адреса с теми же номерами не подменяются
+    expect(parseRecipeParam("1")).toEqual({ id: 1, slug: null });
+    expect(parseRecipeParam("db-2")).toEqual({ id: 2, slug: null });
+    expect(parseRecipeParam("3-borsch")).toEqual({ id: 3, slug: "borsch" });
+    expect(parseRecipeParam("local-4")).toEqual({ id: 4, slug: null });
+  });
   it("мусор → null", () => {
     for (const v of ["", "abc", "local-", "local-1-x", "0", "-5", "db-", "db-12-x", undefined, null]) expect(parseRecipeParam(v)).toBeNull();
   });
