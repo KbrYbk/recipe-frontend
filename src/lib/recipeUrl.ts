@@ -61,15 +61,24 @@ export interface ParsedRecipeParam {
 }
 
 /**
+ * Самые старые адреса авторских рецептов: до сентября 2026 они жили на `/recipe/local-1..3`,
+ * теперь у этих рецептов id 999001..999003. Только для префикса `local-`: `/recipe/1` и `/recipe/db-1` сюда не относятся.
+ */
+const LEGACY_LOCAL_IDS: Readonly<Record<number, number>> = { 1: 999001, 2: 999002, 3: 999003 };
+
+/**
  * Разбор сегмента `[id]` устаревшего маршрута `/recipe/[id]`:
- * `123-borsch` → {id:123, slug:"borsch"}, `123` / `db-123` / `local-123` → {id:123, slug:null}. Остальное → null.
+ * `123-borsch` → {id:123, slug:"borsch"}, `123` / `db-123` / `local-123` → {id:123, slug:null},
+ * `local-1` / `local-2` / `local-3` → id 999001 / 999002 / 999003. Остальное → null.
  */
 export function parseRecipeParam(param: string | undefined | null): ParsedRecipeParam | null {
   const raw = String(param ?? "").trim();
-  const legacy = /^(?:db|local)-(\d{1,12})$/.exec(raw);
+  const legacy = /^(db|local)-(\d{1,12})$/.exec(raw);
   if (legacy) {
-    const id = parseRecipeId(legacy[1]);
-    return id === null ? null : { id, slug: null };
+    const parsed = parseRecipeId(legacy[2]);
+    if (parsed === null) return null;
+    const id = legacy[1] === "local" ? (LEGACY_LOCAL_IDS[parsed] ?? parsed) : parsed;
+    return { id, slug: null };
   }
   const m = /^(\d{1,12})(?:-(.+))?$/.exec(raw);
   if (!m) return null;
