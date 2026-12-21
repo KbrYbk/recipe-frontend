@@ -47,6 +47,7 @@ const items: { href: string; label: string; icon: string; key: NavSection; short
   nav {
     /* Добавляем safe-area не внутрь (padding), а снаружи (bottom), чтобы не ломать выравнивание (items-center) */
     bottom: calc(1rem + env(safe-area-inset-bottom));
+    view-transition-name: bottom-nav;
   }
 </style>
 
