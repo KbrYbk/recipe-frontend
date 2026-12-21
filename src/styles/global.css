@@ -52,6 +52,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     /* Светлая тема */
     --bg-main: #fdfdfd;
     --bg-card: #ffffff;
@@ -65,6 +66,7 @@
   }
 
   .dark {
+    color-scheme: dark;
     /* Темная тема */
     --bg-main: #0f1112;
     --bg-card: #16191b;

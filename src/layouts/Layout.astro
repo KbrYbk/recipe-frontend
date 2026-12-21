@@ -149,7 +149,7 @@ const jsonLdGraph = {
     <!-- Шрифты грузим сразу, не дожидаясь CSS: меньше сдвигов макета при подмене шрифта -->
     <link rel="preload" href={interCyrillicUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatinUrl} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#ff6900" />
+    <meta name="theme-color" content="#fdfdfd" />
     <meta name="yandex-verification" content="e0698217d6d9209f" />
     <!-- Preconnect to Yandex ad domains for faster loading -->
     <link rel="preconnect" href="https://yandex.ru" crossorigin />
@@ -188,7 +188,9 @@ const jsonLdGraph = {
     </script>
     <script is:inline>
       const theme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      document.documentElement.classList.toggle("dark", theme === "dark");
+      const isDark = theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#0f1112" : "#fdfdfd");
     </script>
     <slot name="head" />
   </head>
