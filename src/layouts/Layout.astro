@@ -91,6 +91,40 @@ const jsonLdGraph = {
     },
   ],
 };
+const speculationRules = {
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: "/random" } },
+          { not: { href_matches: "/api-proxy/*" } },
+          { not: { href_matches: "/api-images/*" } },
+          { not: { href_matches: "/partials/*" } },
+          { not: { href_matches: "/sitemap*" } },
+          { not: { selector_matches: "[download], [target=_blank], [data-no-prefetch]" } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+  prerender: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: "/random" } },
+          { not: { href_matches: "/api-proxy/*" } },
+          { not: { href_matches: "/api-images/*" } },
+          { not: { href_matches: "/partials/*" } },
+          { not: { href_matches: "/sitemap*" } },
+          { not: { selector_matches: "[download], [target=_blank], [data-no-prefetch]" } },
+        ],
+      },
+      eagerness: "conservative",
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -194,42 +228,7 @@ const jsonLdGraph = {
     </script>
     <!-- Предзагрузка внутренних страниц в Chrome/Edge: prefetch при наведении, prerender при нажатии (pointerdown).
          /random и служебные маршруты исключены, чтобы не дёргать редирект и API вхолостую. -->
-    <script type="speculationrules" is:inline>
-      {
-        "prefetch": [
-          {
-            "where": {
-              "and": [
-                { "href_matches": "/*" },
-                { "not": { "href_matches": "/random" } },
-                { "not": { "href_matches": "/api-proxy/*" } },
-                { "not": { "href_matches": "/api-images/*" } },
-                { "not": { "href_matches": "/partials/*" } },
-                { "not": { "href_matches": "/sitemap*" } },
-                { "not": { "selector_matches": "[download], [target=_blank], [data-no-prefetch]" } }
-              ]
-            },
-            "eagerness": "moderate"
-          }
-        ],
-        "prerender": [
-          {
-            "where": {
-              "and": [
-                { "href_matches": "/*" },
-                { "not": { "href_matches": "/random" } },
-                { "not": { "href_matches": "/api-proxy/*" } },
-                { "not": { "href_matches": "/api-images/*" } },
-                { "not": { "href_matches": "/partials/*" } },
-                { "not": { "href_matches": "/sitemap*" } },
-                { "not": { "selector_matches": "[download], [target=_blank], [data-no-prefetch]" } }
-              ]
-            },
-            "eagerness": "conservative"
-          }
-        ]
-      }
-    </script>
+    <script type="speculationrules" is:inline set:html={JSON.stringify(speculationRules)} />
     <slot name="head" />
   </head>
 
