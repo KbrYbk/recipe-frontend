@@ -85,7 +85,7 @@
       background-color 0.3s ease,
       color 0.3s ease;
     @apply relative min-h-screen antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body.is-loading-active {
@@ -497,13 +497,13 @@
 }
 
 /* ==============================================================
-   Разрешаем вертикальный скролл страницы жестом поверх рекламы
-   (touch-action: pan-y позволяет скроллить страницу пальцем
-   на мобильных устройствах, не блокируя клики по рекламе)
+   Разрешаем вертикальный и горизонтальный скролл/свайп поверх рекламы
+   (pan-x pan-y позволяет скроллить страницу пальцем и не блокирует
+   горизонтальный жест возврата, не мешая кликам по рекламе)
    ============================================================== */
 .ad-slot,
 .ad-slot * {
-  touch-action: pan-y !important;
+  touch-action: pan-x pan-y !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
