@@ -156,6 +156,7 @@ const plain = (t: string) => t.replace(/<br\s*\/?>/gi, "\n").replace(/\\r\\n|\\n
 <script>
   import { clampStep, firstUndoneStep, ingredientKey, stepKey, swipeDirection } from "../../lib/cookState";
   import { readString, writeString } from "../../lib/client/storage";
+  import { haptic } from "../../lib/client/haptic";
 
   type WakeLockSentinelLike = { release: () => Promise<void>; addEventListener: (t: "release", cb: () => void) => void };
   type NavigatorWithWakeLock = Navigator & { wakeLock?: { request: (type: "screen") => Promise<WakeLockSentinelLike> } };
@@ -194,12 +195,14 @@ const plain = (t: string) => t.replace(/<br\s*\/?>/gi, "\n").replace(/\\r\\n|\\n
 
       stepBoxes.forEach((cb) =>
         cb.addEventListener("change", () => {
+          haptic(8);
           writeString(stepKey(recipeId, Number(cb.dataset.cookStepDone)), cb.checked ? "1" : null);
           document.dispatchEvent(new CustomEvent("recipe:cook-steps-changed"));
         }),
       );
       ingBoxes.forEach((cb) =>
         cb.addEventListener("change", () => {
+          haptic(8);
           writeString(ingredientKey(recipeId, Number(cb.dataset.cookIngredient)), cb.checked ? "1" : null);
           document.dispatchEvent(new CustomEvent("recipe:cook-ingredients-changed"));
         }),
@@ -220,6 +223,7 @@ const plain = (t: string) => t.replace(/<br\s*\/?>/gi, "\n").replace(/\\r\\n|\\n
 
       const showFinish = () => {
         this.finished = true;
+        haptic([12, 40, 16]);
         sections.forEach((s) => s.classList.add("hidden"));
         finishScreen?.classList.remove("hidden");
         footer?.classList.add("hidden");

@@ -105,6 +105,7 @@ const shoppingPayload = JSON.stringify(ingredients.map((i) => ({ name: i.name, a
   import { ingredientKey } from "../../lib/cookState";
   import { readJson, readString, writeJson, writeString } from "../../lib/client/storage";
   import { showToast } from "../../lib/client/toast";
+  import { haptic } from "../../lib/client/haptic";
   import { addItems, sanitizeShoppingList, SHOPPING_LIST_KEY, type NewShoppingItem } from "../../lib/shoppingList";
   import { scaleAmountText } from "../../lib/scaleAmount";
   import { currentScale } from "../../scripts/scale";
@@ -129,6 +130,7 @@ const shoppingPayload = JSON.stringify(ingredients.map((i) => ({ name: i.name, a
       input.checked = readString(key) === "1";
       sync(input);
       input.addEventListener("change", () => {
+        haptic(8);
         writeString(key, input.checked ? "1" : null);
         sync(input);
         document.dispatchEvent(new CustomEvent("recipe:ingredients-changed"));
@@ -190,6 +192,7 @@ const shoppingPayload = JSON.stringify(ingredients.map((i) => ({ name: i.name, a
       }));
       const { list, added } = addItems(sanitizeShoppingList(readJson<unknown>(SHOPPING_LIST_KEY, [])), toAdd);
       writeJson(SHOPPING_LIST_KEY, list);
+      if (added > 0) haptic(12);
       document.dispatchEvent(new CustomEvent("shopping-list:changed"));
       showToast(added > 0 ? `Добавлено в список покупок: ${added}` : "Эти ингредиенты уже в списке", added > 0 ? "success" : "info", { label: "Открыть", href: "/shopping-list" });
     });

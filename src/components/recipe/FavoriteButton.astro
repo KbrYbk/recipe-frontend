@@ -18,6 +18,7 @@ const { recipeId } = Astro.props;
 
 <script>
   import { FAVORITES_KEY, hasId, toggleId } from "../../lib/client/storage";
+  import { haptic } from "../../lib/client/haptic";
 
   class FavoriteButton extends HTMLElement {
     connectedCallback() {
@@ -36,7 +37,10 @@ const { recipeId } = Astro.props;
       };
 
       apply(hasId(FAVORITES_KEY, recipeId));
-      btn.addEventListener("click", () => apply(toggleId(FAVORITES_KEY, recipeId)));
+      btn.addEventListener("click", () => {
+        haptic(10);
+        apply(toggleId(FAVORITES_KEY, recipeId));
+      });
     }
   }
 

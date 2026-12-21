@@ -13,7 +13,7 @@ const items: { href: string; label: string; icon: string; key: NavSection; short
 ---
 
 <nav
-  class="glass-border-3d bg-card-bg/70 fixed right-4 bottom-4 left-4 z-50 flex h-16 items-center justify-around rounded-3xl px-1 shadow-xl shadow-black/15 backdrop-blur-md md:hidden print:hidden"
+  class="glass-border-3d bg-card-bg/70 fixed right-4 bottom-4 left-4 z-50 flex h-16 items-center justify-around rounded-3xl px-1 shadow-xl shadow-black/15 backdrop-blur-md select-none md:hidden print:hidden"
   aria-label="Нижняя навигация"
 >
   {
@@ -22,7 +22,7 @@ const items: { href: string; label: string; icon: string; key: NavSection; short
       return (
         <a
           href={item.href}
-          class={`flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl transition-colors ${active ? "text-brand" : "text-text-muted"} hover:text-brand active:text-brand`}
+          class={`flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl transition-[color,transform] duration-150 active:scale-95 ${active ? "text-brand" : "text-text-muted"} hover:text-brand active:text-brand`}
           aria-current={active ? "page" : undefined}
           {...item.extra}
         >
@@ -51,6 +51,17 @@ const items: { href: string; label: string; icon: string; key: NavSection; short
 </style>
 
 <script>
+  import { haptic, hapticDiceRoll } from "../../lib/client/haptic";
+
+  // Минимальный 2ms отклик на вкладках и «бросок кубика» на кнопке «Удиви меня»
+  document.querySelector<HTMLElement>('nav[aria-label="Нижняя навигация"]')?.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary) return;
+    const link = (e.target as Element | null)?.closest("a");
+    if (!link) return;
+    if (link.getAttribute("href") === "/random") hapticDiceRoll();
+    else haptic(2);
+  });
+
   // «Поиск»: если на странице уже есть поле поиска — сфокусировать его, а не переходить.
   document.querySelector<HTMLAnchorElement>("[data-bottom-search]")?.addEventListener("click", (e) => {
     const input = Array.from(document.querySelectorAll<HTMLInputElement>("input[data-search-input]")).find((el) => el.offsetParent !== null);

@@ -25,6 +25,7 @@ const { recipeId, likes = 0 } = Astro.props;
   import { formatCount } from "../../lib/catalog";
   import { hasId, LIKES_KEY, toggleId } from "../../lib/client/storage";
   import { showToast } from "../../lib/client/toast";
+  import { haptic } from "../../lib/client/haptic";
 
   const MESSAGES = [
     "Рады, что вам понравилось!",
@@ -76,6 +77,7 @@ const { recipeId, likes = 0 } = Astro.props;
             }
             toggleId(LIKES_KEY, recipeId, true);
             apply(true);
+            haptic(12);
             // Бэкенд отдаёт актуальное число (с учётом нашего лайка); страница могла прийти из кэша со старым.
             if (typeof body?.likes === "number") showCount(body.likes);
             else showCount(Number(counter?.dataset.count ?? 0) + 1);
